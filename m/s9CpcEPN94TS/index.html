@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>mirror-ui-test.bin — Diamond Drop mirror</title>
+<style>
+:root{--p1:#431376;--p2:#5F0BC3;--p3:#AC13E3;--p4:#D581F4;--p5:#8172D8;
+--p6:#1F72E1;--p7:#8BB7F5;--p8:#D8D4FC;--hi:#D8D4FC;--ice:#8BB7F5;--dim:#8172D8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#000;color:var(--hi);
+font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif;
+display:flex;flex-direction:column;align-items:center}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(900px 520px at 12% 0%,#5f0bc340,transparent 62%),
+radial-gradient(760px 480px at 92% 18%,#1215bf38,transparent 58%),
+linear-gradient(180deg,#00000022 0%,#000 100%)}
+.topbar{width:100%;height:72px;display:flex;align-items:center;justify-content:space-between;
+padding:0 clamp(16px,5vw,60px);background:#000000c9;border-bottom:1px solid #d581f426;
+position:relative}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;
+background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--p8),
+var(--p7),var(--p6),var(--p5),var(--p1));background-size:420% 100%;
+animation:bar 8s ease-in-out infinite alternate;box-shadow:0 0 12px #ac13e3aa}
+.wordmark{display:flex;gap:10px;align-items:center;color:var(--hi);
+font:800 21px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:1.6px}
+.wordmark .mark{color:var(--p3);text-shadow:0 0 12px var(--p3)}
+.wordmark b{color:var(--p4)}
+main{width:min(620px,calc(100% - 32px));margin:auto;padding:44px 0}
+.card{padding:clamp(22px,4vw,38px);border:1px solid #d581f455;border-radius:16px;
+background:linear-gradient(180deg,#4313768c,#0a0414ed);
+box-shadow:0 30px 80px #000000cc,0 0 40px #5f0bc333;text-align:center}
+.badge{width:64px;height:64px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+border-radius:50%;font-size:26px;color:#fff;background:linear-gradient(135deg,var(--p2),var(--p3));
+box-shadow:0 12px 30px #ac13e373,0 0 24px #5f0bc366}
+h1{margin:0 0 8px;font:800 clamp(26px,5vw,38px)/1.08 "Barlow Condensed","Arial Narrow",sans-serif;
+letter-spacing:.5px;word-break:break-word;color:#fff;text-shadow:0 0 22px #5f0bc366}
+.meta{margin:0 0 8px;color:#a99ad8;font-size:13px}
+.note{color:var(--dim);font-size:12px;margin:10px 0 0}
+.field{text-align:left;margin:22px 0 0}
+.field span{display:block;margin:0 0 7px;font:600 11px/1 Inter,sans-serif;letter-spacing:1.4px;
+text-transform:uppercase;color:var(--p7)}
+input{width:100%;padding:12px 14px;border-radius:9px;border:1px solid #8172d84d;
+background:#05010ccc;color:var(--hi);font:500 14px Inter,sans-serif;outline:none}
+input:focus{border-color:var(--p3);box-shadow:0 0 0 3px #ac13e340,0 0 18px #ac13e344}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+a.btn,button{border-radius:9px;font:700 12px/1 Inter,sans-serif;letter-spacing:1.6px;
+padding:13px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{border:0;background:linear-gradient(135deg,var(--p2),var(--p3) 60%,var(--p5));
+color:#fff;box-shadow:0 10px 30px #ac13e359,0 0 20px #5f0bc344}
+.primary:hover{filter:brightness(1.12)}
+.ghost{background:#43137633;border:1px solid var(--p5);color:var(--hi)}
+.status{min-height:18px;margin:14px 0 0;font-size:12.5px;color:#a99ad8}
+.status.bad{color:#ff8b9b}
+.status.ok{color:var(--p7)}
+footer{width:min(620px,calc(100% - 32px));padding:18px 0 30px;border-top:1px solid #8172d83d;
+display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;
+color:var(--dim);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase}
+footer .credit{color:var(--p4)}
+[hidden]{display:none!important}
+@keyframes bar{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.topbar::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="wordmark"><span class="mark">◆</span><span>DIAMOND <b>DROP</b></span></span>
+</header>
+<main>
+  <section class="card">
+    <div class="badge">◆</div>
+    <h1 id="name">mirror-ui-test.bin</h1>
+    <p class="meta" id="meta">200.0 KB</p>
+    <p class="note">Standalone mirror — this page does not need the original host to be online.</p>
+
+    <form id="form" >
+      <label class="field">
+        <span>Password</span>
+        <input id="pw" type="password" autocomplete="off" placeholder="Enter the file password">
+      </label>
+      <div class="actions"><button class="primary" id="go" type="submit">UNLOCK &amp; DOWNLOAD</button></div>
+    </form>
+
+    <div class="actions" id="directWrap" hidden>
+      <a class="btn primary" id="direct" href="#" download>DOWNLOAD</a>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer>
+  <span>◆ DIAMOND DROP</span>
+  <span class="credit">Build and Developed by DiamondMxdz_</span>
+</footer>
+<script>
+const M = {"version":1,"id":"s9CpcEPN94TS","name":"mirror-ui-test.bin","size":204800,"size_human":"200.0 KB","mime":"application/octet-stream","created":1796900539,"expires":null,"max_downloads":null,"password_required":true,"encrypted":true,"blob":"data/GQipC_YMSqqKbvL8","salt":"59724b96db4c23cc6d91e89e4223230c","rounds":200000,"iv":"qE/4cRnGNLSjqMJ7"};
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+const HEX = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+const SALT = Uint8Array.from((M.salt || "").match(/../g)?.map((h) => parseInt(h, 16)) || []);
+const IV = M.iv ? Uint8Array.from(atob(M.iv), (c) => c.charCodeAt(0)) : null;
+
+$("name").textContent = M.name;
+$("meta").textContent = (M.size_human || "") + (M.password_required ? " · password protected" : "");
+
+function say(text, bad) {
+  const el = $("status");
+  el.textContent = text || "";
+  el.className = "status" + (bad ? " bad" : text ? " ok" : "");
+}
+
+async function keyBytes(pw) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: SALT, iterations: M.rounds || 200000, hash: "SHA-256" },
+    base, 256);
+  return new Uint8Array(bits);
+}
+
+function saveBlob(blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = M.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+async function downloadEncrypted(pw) {
+  const key = await crypto.subtle.importKey("raw", await keyBytes(pw), "AES-GCM", false, ["decrypt"]);
+  say("Fetching encrypted file…");
+  const res = await fetch(M.blob, { cache: "no-store" });
+  if (!res.ok) throw new Error("Could not fetch the file (" + res.status + ").");
+  const ct = new Uint8Array(await res.arrayBuffer());
+  let plain;
+  try {
+    plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: IV }, key, ct);
+  } catch (_) {
+    throw new Error("Wrong password.");
+  }
+  saveBlob(new Blob([plain], { type: M.mime || "application/octet-stream" }));
+  say("Download started.");
+}
+
+async function unlockSoft(pw) {
+  if (HEX(await keyBytes(pw)) !== M.check) throw new Error("Wrong password.");
+  const a = $("direct");
+  a.href = M.blob;
+  $("directWrap").hidden = false;
+  $("form").hidden = true;
+  say("Password accepted. Download will start; if not, click DOWNLOAD.");
+  a.click();
+}
+
+if (M.password_required) {
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pw = $("pw").value;
+    if (!pw) return say("Enter the password.", true);
+    $("go").disabled = true;
+    try {
+      if (M.encrypted) await downloadEncrypted(pw);
+      else await unlockSoft(pw);
+    } catch (err) {
+      say(err.message || "Could not unlock the file.", true);
+    } finally {
+      $("go").disabled = false;
+    }
+  });
+} else {
+  const a = $("direct");
+  a.href = M.blob;
+  a.setAttribute("download", M.name);
+}
+</script>
+</body>
+</html>
