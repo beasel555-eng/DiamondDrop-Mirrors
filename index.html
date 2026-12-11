@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0a0414">
+<title>Diamond Drop - Private Entrance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p1:#431376;--p2:#5F0BC3;--p3:#AC13E3;--p4:#D581F4;--p5:#8172D8;
+--p6:#1F72E1;--p7:#8BB7F5;--p8:#D8D4FC;--p9:#584CA5;--bg:#050109;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+padding:22px;background:var(--bg);color:var(--p8);font-family:Inter,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+background:radial-gradient(900px 520px at 15% 0%,#5f0bc355 0%,transparent 62%),
+radial-gradient(800px 520px at 95% 20%,#1f72e144 0%,transparent 58%),
+linear-gradient(180deg,#43137622,#050109 70%)}
+body::after{content:"DIAMOND";position:fixed;inset:0;z-index:-1;display:flex;
+align-items:center;justify-content:center;font:800 24vw/1 "Barlow Condensed",sans-serif;
+color:#d8d4fc0a;letter-spacing:.08em;pointer-events:none;user-select:none}
+.card{width:min(440px,100%);padding:34px 30px 26px;text-align:center;border-radius:18px;
+background:linear-gradient(180deg,#160a26f2,#0a0414f7);border:1px solid #d581f455;
+box-shadow:0 30px 90px #000000d9,0 0 46px #ac13e344}
+.mark{font-size:40px;line-height:1;color:var(--p4);text-shadow:0 0 26px #ac13e3cc}
+h1{font:800 clamp(28px,7vw,38px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;
+margin:12px 0 4px;color:#fff;text-shadow:0 0 22px #ac13e399}
+h1 b{color:var(--p4)}
+.sub{margin:0 0 22px;color:var(--p5);font-size:10.5px;font-weight:700;letter-spacing:.28em}
+.lead{color:#b9abe6;font-size:13px;margin:0 0 18px}
+form{display:grid;gap:10px;text-align:left}
+label{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--p5)}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #8172d866;
+background:#0a0414;color:#fff;font:600 15px Inter,system-ui;outline:none}
+input:focus{border-color:var(--p3);box-shadow:0 0 0 3px #ac13e333}
+button{margin-top:4px;padding:14px 20px;border:0;border-radius:10px;cursor:pointer;
+font:800 12px Inter,sans-serif;letter-spacing:.16em;color:#fff;
+background:linear-gradient(135deg,var(--p2),var(--p3) 60%,var(--p5));
+box-shadow:0 12px 34px #ac13e355,0 0 22px #5f0bc344}
+button:hover:not(:disabled){filter:brightness(1.12)}
+button:disabled{opacity:.55;cursor:wait}
+.remember{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#9a8cc9;font-weight:500}
+.remember input{width:auto;padding:0;accent-color:var(--p3)}
+.msg{min-height:18px;margin:12px 0 0;font-size:12px;color:#ff8fa0;text-align:center}
+.msg.ok{color:var(--p7)}
+.foot{margin-top:20px;padding-top:14px;border-top:1px solid #43137688;
+display:flex;flex-direction:column;gap:4px;font-size:9.5px;color:#6f63a8;
+letter-spacing:.06em}
+.foot b{color:var(--p9)}
+.hint{font-size:10.5px;color:#6f63a8;margin:10px 0 0}
+@media(prefers-reduced-motion:no-preference){.mark{animation:pulse 3.4s ease-in-out infinite}}
+@keyframes pulse{0%,100%{text-shadow:0 0 22px #ac13e399}50%{text-shadow:0 0 40px #d581f4cc}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark">&#9670;</div>
+  <h1>DIAMOND <b>DROP</b></h1>
+  <p class="sub">PRIVATE ENTRANCE</p>
+  <p class="lead">Enter the password DiamondMxdz_ sent you.<br>It unlocks the live file host.</p>
+  <form id="doorForm" autocomplete="off">
+    <label for="pw">ENTRANCE PASSWORD</label>
+    <input id="pw" type="password" required placeholder="password" spellcheck="false">
+    <label class="remember"><input id="remember" type="checkbox"> Remember on this device</label>
+    <button id="go" type="submit">OPEN DIAMOND DROP</button>
+  </form>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  <p class="hint">Files are never stored on GitHub. This page only holds an encrypted pointer to the host.</p>
+  <div class="foot">
+    <span>Built and Developed by <b>DiamondMxdz_</b></span>
+    <span>PSN DiamondMxdz_ &#183; YouTube &#183; Discord</span>
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const msg = $("msg"), go = $("go"), pw = $("pw"), remember = $("remember");
+  const params = new URLSearchParams(location.search);
+  const fileId = params.get("d") || params.get("f") || "";
+  const KEY = "dd-door-pw";
+
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const say = (text, ok) => { msg.textContent = text || ""; msg.className = "msg" + (ok ? " ok" : ""); };
+
+  async function unlock(password) {
+    const res = await fetch("./latest.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("The door is not published yet. Try again in a minute.");
+    const blob = await res.json();
+    if (!blob || !blob.salt || !blob.iv || !blob.data) throw new Error("The door is being updated. Try again in a minute.");
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password),
+      "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: b64(blob.salt), iterations: 200000, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    let plain;
+    try {
+      plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(blob.iv) }, key, b64(blob.data));
+    } catch (_) {
+      throw new Error("Wrong password.");
+    }
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    if (!data || !/^https:\/\//.test(data.url || "")) throw new Error("The host link is invalid. Ask for a new one.");
+    const target = data.url.replace(/\/+$/, "") + (fileId ? "/d/" + encodeURIComponent(fileId) : "/");
+    if (remember.checked) { try { localStorage.setItem(KEY, password); } catch (_) {} }
+    else { try { localStorage.removeItem(KEY); } catch (_) {} }
+    say("Unlocked. Opening the host...", true);
+    location.replace(target);
+  }
+
+  $("doorForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!window.crypto || !crypto.subtle) {
+      say("This browser is too old for the door. Open it in a newer browser.", false);
+      return;
+    }
+    go.disabled = true;
+    const old = go.textContent;
+    go.textContent = "UNLOCKING...";
+    say("");
+    try {
+      await unlock(pw.value);
+    } catch (err) {
+      say(err.message || "Could not unlock the door.", false);
+      pw.select();
+      go.disabled = false;
+      go.textContent = old;
+    }
+  });
+
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) { pw.value = saved; remember.checked = true; }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
