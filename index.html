@@ -83,9 +83,33 @@ letter-spacing:.06em}
   const params = new URLSearchParams(location.search);
   const fileId = params.get("d") || params.get("f") || "";
   const KEY = "dd-door-pw";
+  const IKEY = "dd-door-invite";
+  const INVITE_HASH = "f922516178dece5248ef8deb7fed1f07a21d5c935770a6bb6ae2828b432ef52a";
+  const invite = params.get("i") || "";
+  let unlocked = false;
 
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const say = (text, ok) => { msg.textContent = text || ""; msg.className = "msg" + (ok ? " ok" : ""); };
+
+  async function inviteOk(token) {
+    if (!INVITE_HASH) return true;
+    if (!token) return false;
+    try {
+      const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+      const hex = Array.from(new Uint8Array(raw)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      return hex === INVITE_HASH;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function lockDoor() {
+    const form = $("doorForm");
+    if (form) form.style.display = "none";
+    const lead = document.querySelector(".lead");
+    if (lead) lead.innerHTML = "This entrance is private.<br>Ask <b>DiamondMxdz_</b> for your personal link.";
+    say("That link is not valid. Ask DiamondMxdz_ for a fresh invite link.", false);
+  }
 
   async function unlock(password) {
     const res = await fetch("./latest.json?t=" + Date.now(), { cache: "no-store" });
@@ -114,6 +138,10 @@ letter-spacing:.06em}
 
   $("doorForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!unlocked) {
+      say("This entrance link is not valid. Ask DiamondMxdz_ for a fresh invite.", false);
+      return;
+    }
     if (!window.crypto || !crypto.subtle) {
       say("This browser is too old for the door. Open it in a newer browser.", false);
       return;
@@ -136,6 +164,15 @@ letter-spacing:.06em}
     const saved = localStorage.getItem(KEY);
     if (saved) { pw.value = saved; remember.checked = true; }
   } catch (_) {}
+
+  (async () => {
+    let stored = "";
+    try { stored = localStorage.getItem(IKEY) || ""; } catch (_) {}
+    const candidate = invite || stored;
+    if (!(await inviteOk(candidate))) { lockDoor(); return; }
+    unlocked = true;
+    if (invite) { try { localStorage.setItem(IKEY, invite); } catch (_) {} }
+  })();
 })();
 </script>
 </body>
